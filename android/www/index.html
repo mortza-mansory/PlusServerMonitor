@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plus Server Monitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="appBar">
+  <div class="brand"><span class="brandMark"></span><span id="appTitle">Plus Server Monitor</span></div>
+  <div class="barActions">
+    <select id="langSelect" aria-label="Language">
+      <option value="fa">فارسی</option>
+      <option value="en">English</option>
+    </select>
+    <select id="themeSelect" aria-label="Theme">
+      <option value="crimson">Crimson</option>
+      <option value="blue">Blue</option>
+      <option value="teal">Teal</option>
+      <option value="violet">Violet</option>
+      <option value="lightblue">Light blue</option>
+    </select>
+    <button id="modeBtn" type="button" aria-label="Dark / light">◐</button>
+  </div>
+  <div class="serverRow">
+    <select id="serverSelect" aria-label="Server"></select>
+    <span id="connDot" class="dot off"></span>
+    <span id="connText"></span>
+  </div>
+</header>
+
+<main id="pages">
+  <section id="page-login" class="page">
+    <form id="loginForm" class="card">
+      <h1 id="loginTitle"></h1>
+      <label><span data-i18n="host"></span><input id="hostInput" inputmode="url" autocomplete="off" placeholder="192.168.56.11"></label>
+      <div class="row2">
+        <label><span data-i18n="port"></span><input id="portInput" inputmode="numeric" value="22"></label>
+        <label><span data-i18n="username"></span><input id="userInput" autocomplete="username" placeholder="debian"></label>
+      </div>
+      <label><span data-i18n="password"></span>
+        <span class="passWrap">
+          <input id="passInput" type="password" autocomplete="current-password">
+          <button id="eyeBtn" type="button" aria-label="Show password">👁</button>
+        </span>
+      </label>
+      <p id="loginError" class="error" hidden></p>
+      <button id="connectBtn" class="primary" type="submit"></button>
+      <p class="hint" data-i18n="loginNote"></p>
+    </form>
+  </section>
+
+  <section id="page-dashboard" class="page" hidden>
+    <div class="grid2">
+      <div class="card metric"><span class="metricLabel" data-i18n="cpu"></span><strong id="cpuVal">—</strong></div>
+      <div class="card metric"><span class="metricLabel" data-i18n="ram"></span><strong id="ramVal">—</strong><small id="ramDetail"></small></div>
+    </div>
+    <div class="card">
+      <div class="cardHead"><span data-i18n="cpu"></span><span class="spacer"></span><small data-i18n="tapHint"></small></div>
+      <canvas id="cpuChart" height="140"></canvas>
+    </div>
+    <div class="card">
+      <div class="cardHead"><span data-i18n="ram"></span></div>
+      <canvas id="ramChart" height="110"></canvas>
+    </div>
+    <div class="grid2" id="statGrid"></div>
+    <button id="disconnectBtn" class="danger" type="button"></button>
+  </section>
+
+  <section id="page-services" class="page" hidden>
+    <div class="card">
+      <label><span data-i18n="runtime"></span>
+        <select id="runtimeSelect">
+          <option value="docker">Docker</option>
+          <option value="podman">Podman</option>
+          <option value="kubernetes">Kubernetes</option>
+        </select>
+      </label>
+      <button id="discoverBtn" class="primary" type="button"></button>
+    </div>
+    <div id="serviceList"></div>
+  </section>
+
+  <section id="page-charts" class="page" hidden>
+    <div class="card"><div class="cardHead"><span data-i18n="traffic"></span></div><canvas id="trafficChart" height="130"></canvas></div>
+    <div class="card"><div class="cardHead"><span data-i18n="load"></span></div><canvas id="loadChart" height="130"></canvas></div>
+  </section>
+
+  <section id="page-logger" class="page" hidden>
+    <div class="card">
+      <label><span data-i18n="logFilter"></span><select id="logSelect"></select></label>
+      <button id="logsBtn" class="primary" type="button"></button>
+    </div>
+    <pre id="logView" dir="ltr"></pre>
+  </section>
+</main>
+
+<div id="sheet" hidden>
+  <div id="sheetCard" role="dialog" aria-modal="true">
+    <div class="cardHead"><strong id="sheetTitle"></strong><span class="spacer"></span>
+      <button id="sheetClose" type="button" aria-label="Close">✕</button></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<nav id="bottomNav">
+  <button type="button" data-page="dashboard"><span class="navIcon">▦</span><span data-i18n="navDashboard"></span></button>
+  <button type="button" data-page="services"><span class="navIcon">▤</span><span data-i18n="navServices"></span></button>
+  <button type="button" id="checkBtn" aria-label="Check now">↻</button>
+  <button type="button" data-page="charts"><span class="navIcon">◈</span><span data-i18n="navCharts"></span></button>
+  <button type="button" data-page="logger"><span class="navIcon">☰</span><span data-i18n="navLogger"></span></button>
+</nav>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

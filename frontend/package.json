@@ -1,0 +1,11 @@
+{
+  "name": "server-guardian-frontend",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

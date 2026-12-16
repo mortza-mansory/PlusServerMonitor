@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plus Server Monitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="wrap" id="wrap">
+<section class="window" id="appWindow" data-preset="crimson">
+  <div class="titlebar">
+    <div class="tb-tools">
+      <button class="icon-btn" id="terminalBtn" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="0"/><path d="m7 9 3 3-3 3"/><path d="M12.5 15.5H17"/></svg><span class="tb-label" data-i18n="hdrTerminal"></span></button>
+      <button class="icon-btn lang-btn" id="langBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg><span id="langBtnLabel">EN</span></button>
+      <button class="icon-btn" id="themeBtn" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.9 0-.8-.5-1.3-.5-2.1 0-.9.8-1.5 1.8-1.5H17a4.5 4.5 0 0 0 4.5-4.5C21.5 6.6 17.2 3 12 3Z"/><circle cx="7.5" cy="10.5" r="1" fill="currentColor"/><circle cx="11" cy="7" r="1" fill="currentColor"/><circle cx="15.5" cy="9" r="1" fill="currentColor"/></svg><span class="tb-label" data-i18n="hdrTheme"></span></button>
+      <button class="icon-btn" id="aboutBtn" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="0.6" fill="currentColor"/></svg><span class="tb-label" data-i18n="hdrAbout"></span></button>
+    </div>
+    <div class="server-menu-wrap" id="serverMenuWrap">
+      <button class="server-menu-btn" id="serverMenuBtn" type="button" aria-haspopup="menu" aria-expanded="false">
+        <span class="os-ico" id="serverMenuIcon"></span>
+        <span class="lname" id="serverMenuName">—</span>
+        <span class="server-menu-sub" id="serverMenuSub"></span>
+        <span class="chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="server-menu" id="serverMenu" role="menu" hidden></div>
+    </div>
+    <div class="win-controls">
+      <button type="button" id="minBtn" aria-label="Minimize">─</button>
+      <button type="button" id="maxBtn" aria-label="Maximize">□</button>
+      <button type="button" id="closeBtn" class="close" aria-label="Close">✕</button>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <button class="nav-btn active" type="button" data-page="dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="10" rx="0"/><rect x="13" y="3" width="8" height="6" rx="0"/><rect x="13" y="11" width="8" height="10" rx="0"/><rect x="3" y="15" width="8" height="6" rx="0"/></svg><span data-i18n="navDashboard"></span></button>
+    <button class="nav-btn" type="button" data-page="charts"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span data-i18n="navCharts"></span></button>
+    <button class="nav-btn" type="button" data-page="services"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="0"/><rect x="3" y="13" width="18" height="7" rx="0"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span data-i18n="navServices"></span></button>
+    <button class="nav-btn" type="button" data-page="logger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 12h7M9 16h7"/></svg><span data-i18n="navLogger"></span></button>
+    <span class="nav-end"><span class="nav-host ltr" id="navHost"></span>
+      <button class="disconnect" id="disconnectBtn" type="button" data-i18n="disconnect"></button></span>
+  </nav>
+
+  <div class="body">
+    <form class="view active" id="view-login" novalidate>
+      <div class="login">
+        <div class="login-head">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6l8-3Z" fill="var(--accent)"/><path d="m8.6 12.2 2.3 2.3 4.5-4.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h1 data-i18n="loginTitle"></h1>
+        </div>
+        <div class="host-row">
+          <div class="field"><label for="hostInput" data-i18n="host"></label>
+            <input class="ltr" id="hostInput" type="text" inputmode="url" autocomplete="off" placeholder="192.168.56.10"></div>
+          <div class="field"><label for="portInput" data-i18n="port"></label>
+            <input class="ltr" id="portInput" type="number" min="1" max="65535" value="22"></div>
+        </div>
+        <div class="field"><label for="userInput" data-i18n="username"></label>
+          <input class="ltr" id="userInput" type="text" autocomplete="off" placeholder="ubuntu"></div>
+        <div class="field"><label for="passInput" data-i18n="password"></label>
+          <div class="pass-wrap"><input class="ltr" id="passInput" type="password" autocomplete="current-password" placeholder="••••••••">
+          <button class="show-pass" id="showPassBtn" type="button"></button></div></div>
+        <p class="login-note" data-i18n="loginNote"></p>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button class="btn primary big" id="connectBtn" type="submit" data-i18n="connect"></button>
+        <p class="login-status" id="loginStatus"></p>
+      </div>
+    </form>
+
+    <div class="view" id="view-dashboard">
+      <div class="top-actions">
+        <button class="btn primary" id="checkBtn" type="button" data-i18n="checkNow"></button>
+        <button class="btn" id="pauseBtn" type="button"></button>
+        <span class="hint" id="nextCheck"></span>
+        <span class="spacer"></span>
+        <span class="os-line"><span class="os-ico" id="dashOsIcon"></span><span id="dashOsName"></span></span>
+        <button class="btn small" id="gotoChartsBtn" type="button" data-i18n="navCharts"></button>
+      </div>
+      <div class="alert-strip" id="alertStrip" role="alert"></div>
+      <div class="perf-grid">
+        <article class="panel perf">
+          <div class="perf-head"><div><div class="ptitle"><span data-i18n="cpu"></span> <span class="ltr">CPU</span></div>
+            <div class="phint" id="cpuHint"></div></div>
+            <span class="perf-spacer"></span><div class="perf-value"><span id="cpuVal">0</span><small>%</small></div></div>
+          <div class="chart-box" id="cpuChart"></div>
+          <div class="perf-foot"><span data-i18n="cpuBarsNote"></span><span id="cpuPeakNote"></span></div>
+        </article>
+        <article class="panel perf">
+          <div class="perf-head"><div><div class="ptitle"><span data-i18n="ram"></span> <span class="ltr">RAM</span></div>
+            <div class="phint" id="ramHint"></div></div>
+            <span class="perf-spacer"></span><div class="perf-value ram"><span id="ramVal">0</span><small>%</small></div></div>
+          <div class="chart-box" id="ramChart"></div>
+          <div class="mem-stack"><i class="mem-used" id="memUsed"></i><i class="mem-cached" id="memCached"></i><i id="memFree"></i></div>
+          <div class="mem-legend">
+            <span class="key"><span class="sw" style="background:#4da3c4"></span><span data-i18n="used"></span> <b id="memUsedVal"></b></span>
+            <span class="key"><span class="sw" style="background:#7cc4e8"></span><span data-i18n="cached"></span> <b id="memCachedVal"></b></span>
+            <span class="key"><span class="sw" style="background:var(--panel2);border:1px solid var(--wline)"></span><span data-i18n="free"></span> <b id="memFreeVal"></b></span>
+          </div>
+        </article>
+        <article class="panel perf">
+          <div class="perf-head"><div><div class="ptitle" data-i18n="traffic"></div>
+            <div class="phint ltr" id="netHint">eth0 · /proc/net/dev</div></div>
+            <span class="perf-spacer"></span><div class="perf-value net" id="netVal">—</div></div>
+          <div class="chart-box" id="netChart"></div>
+          <div class="legend">
+            <span class="key"><span class="swatch" style="background:#2dd4bf"></span><span data-i18n="download"></span> <b id="netDownVal"></b></span>
+            <span class="key"><span class="swatch" style="background:#f0b45a"></span><span data-i18n="upload"></span> <b id="netUpVal"></b></span>
+            <span class="key"><span data-i18n="todayTotal"></span> <b id="netTotalVal"></b></span>
+          </div>
+        </article>
+        <article class="panel perf">
+          <div class="perf-head"><div><div class="ptitle" data-i18n="loadSystem"></div></div>
+            <span class="perf-spacer"></span><div class="perf-value" id="loadVal">—</div></div>
+          <div class="load-rows" id="loadRows"></div>
+          <div class="sys-rows">
+            <div class="r"><span data-i18n="disk"></span><b id="diskLine"></b></div>
+            <div class="r"><span data-i18n="uptime"></span><b id="upLine"></b></div>
+            <div class="r"><span data-i18n="swapProcs"></span><b id="swapLine"></b></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="view" id="view-charts">
+      <div class="filter-row"><select class="menu-select" id="chartFilterSelect" aria-label="chart filter"></select></div>
+      <div class="perf-grid">
+        <article class="panel perf"><div class="perf-head"><div>
+          <div class="ptitle"><span data-i18n="cpu"></span> <span class="ltr">CPU</span> — <span id="chartCpuTitle"></span></div>
+          <div class="phint" id="chartSub"></div></div>
+          <span class="perf-spacer"></span><div class="perf-value"><span id="chartCpuValue">0</span><small>%</small></div></div>
+          <div class="chart-box" id="mainCpuChart"></div>
+          <div class="perf-foot"><span><span data-i18n="average"></span>: <b id="chartCpuAvg"></b></span><span><span data-i18n="peak"></span>: <b id="chartCpuPeak"></b></span></div></article>
+        <article class="panel perf"><div class="perf-head"><div>
+          <div class="ptitle"><span data-i18n="ram"></span> <span class="ltr">RAM</span> — <span id="chartRamTitle"></span></div>
+          <div class="phint" data-i18n="ramSameWindow"></div></div>
+          <span class="perf-spacer"></span><div class="perf-value ram" id="chartRamValue">—</div></div>
+          <div class="chart-box" id="mainRamChart"></div>
+          <div class="perf-foot"><span><span data-i18n="average"></span>: <b id="chartRamAvg"></b></span><span><span data-i18n="peak"></span>: <b id="chartRamPeak"></b></span></div></article>
+        <article class="panel perf" id="chartNetPanel"><div class="perf-head"><div>
+          <div class="ptitle" data-i18n="traffic"></div><div class="phint" data-i18n="trafficNote"></div></div>
+          <span class="perf-spacer"></span><div class="perf-value net" id="chartNetValue">—</div></div>
+          <div class="chart-box" id="mainNetChart"></div>
+          <div class="legend"><span class="key"><span class="swatch" style="background:#2dd4bf"></span><span data-i18n="download"></span></span>
+          <span class="key"><span class="swatch" style="background:#f0b45a"></span><span data-i18n="upload"></span></span></div></article>
+        <article class="panel perf" id="chartLoadPanel"><div class="perf-head"><div>
+          <div class="ptitle" data-i18n="loadAvg"></div><div class="phint" data-i18n="loadNote"></div></div>
+          <span class="perf-spacer"></span><div class="perf-value" id="chartLoadValue">—</div></div>
+          <div class="chart-box" id="mainLoadChart"></div>
+          <div class="perf-foot"><span><span data-i18n="average"></span>: <b id="chartLoadAvg"></b></span><span><span data-i18n="peak"></span>: <b id="chartLoadPeak"></b></span></div></article>
+      </div>
+      <div class="stat-grid" id="chartStats"></div>
+    </div>
+
+    <div class="view" id="view-services">
+      <div class="actions"><select class="menu-select" id="runtimeSelect" aria-label="runtime"><option value="docker">Docker</option><option value="podman">Podman</option><option value="kubernetes">Kubernetes</option></select><button class="btn primary" id="discoverBtn" type="button" data-i18n="discover"></button></div>
+      <div class="empty" id="svcEmpty"></div>
+      <div class="svc-list" id="svcList"></div>
+    </div>
+
+    <div class="view" id="view-logger">
+      <div class="filter-row"><select class="menu-select" id="logFilterSelect" aria-label="log filter"></select></div>
+      <div class="logger-tools">
+        <input id="logSearch" type="search">
+        <button class="btn small" id="copyLogBtn" type="button" data-i18n="copyLogs"></button>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><span class="ptitle" id="logTitle"></span><span class="phint ltr" id="logCmd"></span>
+          <button class="btn small" id="refreshLogBtn" type="button" data-i18n="refreshLog"></button></div>
+        <div class="logger-box" id="loggerBox"></div>
+      </section>
+    </div>
+
+    <div class="terminal hidden" id="terminal"></div>
+  </div>
+
+  <footer class="statusbar">
+    <span class="conn"><span class="os-ico" id="footOsIcon"></span><span id="connText"></span></span>
+    <span id="layersWrap" hidden><span data-i18n="connectedServers"></span>: <b id="connectedCount">0</b></span>
+    <span id="lastCheckWrap" hidden><span data-i18n="lastCheck"></span>: <b id="lastCheck">—</b></span>
+    <span id="countdownWrap" hidden><span data-i18n="nextCheckIn"></span> <b id="countdownNum">60</b> <span data-i18n="seconds"></span></span>
+    <span class="ver">v1.0.0</span>
+  </footer>
+
+  <div class="modal-backdrop" id="themeModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head"><h2 data-i18n="themeTitle"></h2><span class="ver" data-i18n="themeSub"></span></div>
+      <div><h3 data-i18n="colorPreset"></h3>
+        <div class="preset-wrap" style="margin-top:12px"><div class="preset-row" id="presetRow"></div></div></div>
+      <div class="theme-mode-row"><h3 data-i18n="themeMode"></h3>
+        <span class="seg" id="modeSeg2"><button type="button" data-mode="dark" data-i18n="dark"></button><button type="button" data-mode="light" data-i18n="light"></button></span></div>
+      <button class="btn primary" id="themeCloseBtn" type="button" data-i18n="done"></button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="aboutModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6l8-3Z" fill="var(--accent)"/><path d="m8.6 12.2 2.3 2.3 4.5-4.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 data-i18n="aboutTitle"></h2><span class="ver">v1.0.0</span></div>
+      <div class="privacy"><p class="big-line" data-i18n="privacyBig"></p><ul id="privacyList"></ul></div>
+      <div class="about-dev">
+        <p class="dev-line"><span data-i18n="devBy"></span> <b>مرتضی منصوری (Mortza Mansory)</b></p>
+        <div class="dev-links">
+          <button class="btn small" id="resumeLink" type="button"><span data-i18n="resumeLink"></span></button>
+          <button class="btn small" id="githubLink" type="button"><span data-i18n="githubLink"></span></button>
+        </div>
+      </div>
+      <button class="btn primary" id="aboutCloseBtn" type="button" data-i18n="close"></button>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="diagModal" hidden>
+    <div class="modal diag" role="dialog" aria-modal="true">
+      <div class="modal-head"><h2 id="diagTitle"></h2><span class="ver" id="diagSub"></span></div>
+      <div id="diagBody"></div>
+      <button class="btn primary" id="diagCloseBtn" type="button" data-i18n="close"></button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</section>
+
+
+</main>
+
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
